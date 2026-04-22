@@ -1,0 +1,254 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    color: rgba(255, 255, 255, 0.87);
+    background-color: #1a1a1a; 
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#app {
+    width: 100%;
+    height: 100vh;
+    overflow: auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    gap: 20px;
+}
+
+#game-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 1024px;
+    height: 100%;
+    max-height: 768px;
+    background: #000;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.game-info {
+    flex-shrink: 0;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    color: #fff;
+    text-align: center;
+    min-width: 200px;
+}
+
+.game-info h1 {
+    margin: 0 0 15px 0;
+    font-size: 24px;
+    color: #00ff00;
+    text-shadow: 0 0 10px #00ff00;
+}
+
+.game-stats {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.game-stats p {
+    margin: 8px 0;
+    color: #ffff00;
+}
+
+.button {
+    width: 120px;
+    margin: 8px;
+    padding: 8px;
+    background-color: #0066aa;
+    color: rgba(255, 255, 255, 0.87);
+    border: 2px solid rgba(255, 255, 255, 0.87);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.button:hover {
+    border: 2px solid #0ec3c9;
+    color: #0ec3c9;
+    background-color: #004488;
+}
+
+.button:active {
+    background-color: #0ec3c9;
+    color: #000;
+}
+
+.button:disabled {
+    cursor: not-allowed;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.3);
+    background-color: #333;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Écrans très petits (mobiles <480px) */
+@media (max-width: 480px) {
+    #app {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .game-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    #game-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .game-info {
+        padding: 15px;
+        min-width: 90%;
+        max-width: 90%;
+    }
+
+    .game-info h1 {
+        font-size: 20px;
+        margin: 0 0 10px 0;
+    }
+
+    .game-stats {
+        font-size: 12px;
+    }
+
+    .button {
+        width: 100px;
+        margin: 5px;
+        padding: 6px;
+        font-size: 12px;
+    }
+}
+
+/* Tablettes et petits écrans (480px - 768px) */
+@media (max-width: 768px) {
+    #app {
+        padding: 12px;
+        gap: 15px;
+    }
+
+    .game-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    #game-container {
+        width: 100%;
+    }
+
+    .game-info {
+        padding: 18px;
+        min-width: 100%;
+        max-width: 90%;
+    }
+
+    .game-info h1 {
+        font-size: 22px;
+        margin: 0 0 12px 0;
+    }
+
+    .game-stats {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .game-stats p {
+        margin: 6px 0;
+    }
+
+    .button {
+        width: 110px;
+        margin: 6px;
+        padding: 7px;
+        font-size: 13px;
+    }
+}
+
+/* Tablettes et écrans moyens (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    #app {
+        padding: 15px;
+        gap: 25px;
+    }
+
+    .game-info {
+        padding: 25px;
+        min-width: 220px;
+    }
+
+    .game-info h1 {
+        font-size: 26px;
+        margin: 0 0 15px 0;
+    }
+
+    .game-stats {
+        font-size: 15px;
+    }
+
+    .button {
+        width: 130px;
+        margin: 8px;
+        padding: 9px;
+        font-size: 14px;
+    }
+}
+
+/* Grands écrans (1025px+) */
+@media (min-width: 1025px) {
+    #app {
+        padding: 20px;
+        gap: 40px;
+    }
+
+    .game-container {
+        flex-direction: row;
+        gap: 40px;
+    }
+
+    .game-info {
+        padding: 30px;
+        min-width: 250px;
+    }
+
+    .game-info h1 {
+        font-size: 28px;
+        margin: 0 0 20px 0;
+    }
+
+    .game-stats {
+        font-size: 16px;
+    }
+
+    .button {
+        width: 140px;
+        margin: 10px;
+        padding: 10px;
+        font-size: 15px;
+    }
+}
