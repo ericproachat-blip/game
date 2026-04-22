@@ -176,6 +176,27 @@ After you run the `npm run build` command, your code will be built into a single
 
 In order to deploy your game, you will need to upload *all* of the contents of the `dist` folder to a public facing web server.
 
+### Deploying to GitHub Pages
+
+This project is configured for GitHub Pages via GitHub Actions.
+
+1. Push your code to GitHub.
+2. In your repository settings, open **Pages** and set **Source** to **GitHub Actions**.
+3. Push to `main` or `master` (or run the workflow manually from Actions).
+
+The workflow file is located at `.github/workflows/deploy-pages.yml` and will:
+
+- Install dependencies
+- Build the app (`npm run build:pages`)
+- Publish the `dist` folder to GitHub Pages
+
+For local production preview:
+
+```bash
+npm run build:pages
+npm run preview:pages
+```
+
 ## Customizing the Template
 
 ### Vite

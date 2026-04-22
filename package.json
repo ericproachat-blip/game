@@ -20,11 +20,17 @@
     "vite",
     "typescript"
   ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
     "dev": "node log.js dev & vite --config vite/config.dev.mjs",
     "build": "node log.js build & vite build --config vite/config.prod.mjs",
     "dev-nolog": "vite --config vite/config.dev.mjs",
-    "build-nolog": "vite build --config vite/config.prod.mjs"
+    "build-nolog": "vite build --config vite/config.prod.mjs",
+    "build:pages": "vite build --config vite/config.prod.mjs",
+    "preview:pages": "vite preview --host --port 4173",
+    "ppt": "node scripts/generate-presentation.js"
   },
   "dependencies": {
     "phaser": "4.0.0",
@@ -40,6 +46,7 @@
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.19",
     "globals": "^16.0.0",
+    "pptxgenjs": "^4.0.1",
     "terser": "^5.28.1",
     "typescript": "~5.7.2",
     "typescript-eslint": "^8.26.1",
